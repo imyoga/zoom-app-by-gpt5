@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Meeting Monitor</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<style>
+			body {
+				font-family: system-ui, Arial;
+				background: #10151c;
+				color: #e6e6e6;
+				margin: 0;
+				padding: 1rem;
+			}
+			h1 {
+				margin-top: 0;
+			}
+			.card {
+				background: #18202a;
+				padding: 1rem 1.2rem;
+				border-radius: 8px;
+				margin-bottom: 1rem;
+			}
+			small {
+				color: #8899aa;
+			}
+			pre {
+				background: #0c1117;
+				padding: 0.75rem;
+				border-radius: 6px;
+				overflow: auto;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 0.85rem;
+			}
+			th,
+			td {
+				padding: 0.4rem 0.55rem;
+				border-bottom: 1px solid #223;
+				text-align: left;
+			}
+			.badge {
+				background: #274bff;
+				padding: 0.15rem 0.45rem;
+				border-radius: 14px;
+				font-size: 0.65rem;
+			}
+			.ended {
+				opacity: 0.6;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Active Meetings</h1>
+		<div id="summary" class="card">Loading...</div>
+		<div id="meetings"></div>
+		<script>
+			async function load() {
+				const res = await fetch('/api/meetings')
+				const data = await res.json()
+				const summary = document.getElementById('summary')
+				summary.innerHTML = `<strong>Total Active:</strong> ${
+					data.totalActive
+				} <br><small>Last Updated: ${data.lastUpdated || 'n/a'}</small>`
+				const container = document.getElementById('meetings')
+				container.innerHTML = ''
+				data.active.forEach((m) => {
+					const card = document.createElement('div')
+					card.className = 'card'
+					card.innerHTML = `<h3>${m.roomId} ${
+						m.ended ? '<span class=badge>ENDED</span>' : ''
+					}</h3>
+      Host: ${m.host ? m.host.name : '—'}<br>
+      Created: ${m.created}<br>
+      Participants: ${m.participants.length}<br>
+      <details><summary>Show Participants</summary>
+        <table><thead><tr><th>Name</th><th>Joined</th><th>Left</th></tr></thead><tbody>
+          ${m.participants
+						.map(
+							(p) =>
+								`<tr class='${p.left ? '' : 'active'}'><td>${p.name}</td><td>${
+									p.joined
+								}</td><td>${p.left || ''}</td></tr>`
+						)
+						.join('')}
+        </tbody></table>
+      </details>`
+					container.appendChild(card)
+				})
+			}
+			load()
+			setInterval(load, 3000)
+		</script>
+	</body>
+</html>

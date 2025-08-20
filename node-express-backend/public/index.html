@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Local Zoom Clone</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div id="landing" class="view">
+			<h1>Local Meeting</h1>
+			<div class="card">
+				<label
+					>Your Display Name<br /><input id="displayName" placeholder="Host"
+				/></label>
+				<button id="createRoomBtn">Create Meeting</button>
+			</div>
+			<div class="card">
+				<label
+					>Join Existing Room ID<br /><input
+						id="joinRoomId"
+						placeholder="Paste Room ID"
+				/></label>
+				<label
+					>Your Name<br /><input id="joinName" placeholder="Guest"
+				/></label>
+				<button id="joinRoomBtn">Join Meeting</button>
+			</div>
+			<p class="hint">
+				All peers must be on the same LAN. Host shares the room ID or full URL
+				(http://HOST_IP:PORT/?room=ID).
+			</p>
+		</div>
+
+		<div id="meeting" class="view hidden">
+			<header>
+				<span id="roomLabel"></span>
+				<div class="controls">
+					<button id="toggleAudio">Mute</button>
+					<button id="toggleVideo">Video Off</button>
+					<button id="shareScreen">Share Screen</button>
+					<button id="leaveBtn" class="danger">Leave</button>
+				</div>
+			</header>
+			<main>
+				<div id="videos" class="videos"></div>
+				<aside class="sidebar">
+					<div class="chat">
+						<div id="chatMessages" class="messages"></div>
+						<form id="chatForm">
+							<input
+								id="chatInput"
+								placeholder="Type message"
+								autocomplete="off"
+							/>
+						</form>
+					</div>
+					<div id="participants" class="participants"></div>
+				</aside>
+			</main>
+			<footer>
+				<small>Local-only demo. Media not persisted.</small>
+			</footer>
+		</div>
+
+		<template id="videoTemplate">
+			<div class="peer" data-id="">
+				<video playsinline autoplay></video>
+				<div class="meta">
+					<span class="name"></span>
+					<span class="indicators"></span>
+				</div>
+			</div>
+		</template>
+
+		<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>

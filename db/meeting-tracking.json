@@ -1,0 +1,54 @@
+{
+  "meetings": {
+    "8abe4bd6-9531-4077-be9b-cb1aeb28a2af": {
+      "roomId": "8abe4bd6-9531-4077-be9b-cb1aeb28a2af",
+      "host": {
+        "socketId": "05qwUHz_NqmB1MEOAAAB",
+        "name": "host-1",
+        "joined": "2025-08-08T22:19:07.459Z"
+      },
+      "participants": [
+        {
+          "socketId": "8oQJ8O1WJ9NEgaHoAAAF",
+          "name": "part-1",
+          "joined": "2025-08-08T22:20:15.998Z",
+          "left": "2025-08-08T22:21:18.081Z"
+        },
+        {
+          "socketId": "VzRRW6yrHICURUK8AAAH",
+          "name": "part-2",
+          "joined": "2025-08-08T22:20:25.822Z",
+          "left": "2025-08-08T22:21:13.980Z"
+        }
+      ],
+      "created": "2025-08-08T22:19:07.124Z",
+      "ended": "2025-08-08T22:21:23.282Z",
+      "lastActivity": "2025-08-08T22:21:23.282Z"
+    },
+    "0eb7b9d1-c658-4d65-8090-e31249966dd9": {
+      "roomId": "0eb7b9d1-c658-4d65-8090-e31249966dd9",
+      "host": {
+        "socketId": "bGcFLbe4AJt6x_PDAAAJ",
+        "name": "host-2",
+        "joined": "2025-08-08T22:21:33.106Z"
+      },
+      "participants": [],
+      "created": "2025-08-08T22:21:32.808Z",
+      "ended": "2025-08-08T22:21:42.099Z",
+      "lastActivity": "2025-08-08T22:21:42.099Z"
+    },
+    "fe26e17e-cfac-4407-a973-86acd476e6bc": {
+      "roomId": "fe26e17e-cfac-4407-a973-86acd476e6bc",
+      "host": {
+        "socketId": "Yhsco3TXo50ZsKGRAAAB",
+        "name": "host-1",
+        "joined": "2025-08-11T15:11:29.668Z"
+      },
+      "participants": [],
+      "created": "2025-08-11T15:11:28.436Z",
+      "ended": "2025-08-11T15:13:03.791Z",
+      "lastActivity": "2025-08-11T15:13:03.791Z"
+    }
+  },
+  "lastUpdated": "2025-08-11T15:13:03.791Z"
+}
